@@ -1,0 +1,7 @@
+export { zones } from './zones'
+export { states } from './states'
+export { cities } from './cities'
+export { packageCategories } from './package-categories'
+export { journeys } from './journeys'
+export { carRentals } from './car-rentals'
+export { testimonials } from './testimonials'
