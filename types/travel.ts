@@ -142,6 +142,17 @@ export interface SearchResult {
 
 export type CarCategory = 'Sedan' | 'SUV & MPV' | 'Luxury' | 'Tempo Traveller' | 'Coach'
 
+export interface CarGalleryImage {
+  src: string
+  alt: string
+  label: string
+}
+
+export interface CarFaq {
+  question: string
+  answer: string
+}
+
 export interface CarRental {
   slug: string
   name: string
@@ -153,15 +164,21 @@ export interface CarRental {
   seatsCount: number
   ac: string
   fuelType: string
+  transmission: string
+  permit: string
+  idealTripLength: string
   driverIncluded: string
   image: string
   imageAlt: string
+  gallery: CarGalleryImage[]
   tagline: string
   overview: string
+  onBoardAmenities: string[]
   features: string[]
   included: string[]
   notIncluded: string[]
   idealRoutes: string[]
+  faqs: CarFaq[]
   bestFor: string
   featured?: boolean
   order: number

@@ -1,4 +1,60 @@
-import type { CarRental } from '@/types/travel'
+import type { CarFaq, CarRental } from '@/types/travel'
+
+const COMMON_FAQS: CarFaq[] = [
+  {
+    question: 'Are tolls, state taxes, parking, and driver allowances included?',
+    answer:
+      'Yes. Every written India Karni car rental proposal is transparently itemized — covering fuel, expressway tolls, interstate tourist permits, airport/monument parking, and driver daily & overnight allowances.',
+  },
+  {
+    question: 'Will my driver speak English and help during sightseeing?',
+    answer:
+      'Absolutely. Our chauffeurs are courteous, uniformed, English-speaking locals experienced with heritage hotels, mountain roads, and restaurant stops. For deep monument history, we can also pair licensed local guides in each city.',
+  },
+  {
+    question: 'How is vehicle sanitization handled before pickup?',
+    answer:
+      'Each vehicle undergoes a full interior vacuum, fresh white cotton seat-cover replacement, dashboard & touchpoint sanitization, and mechanical inspection at our garage before every trip departure.',
+  },
+  {
+    question: 'Can I modify my route or extend dates mid-journey?',
+    answer:
+      'Yes — private travel means full flexibility. Reach our 24/7 Jaipur dispatch desk anytime on phone or WhatsApp and we will adjust legs, rest stops, or extension days seamlessly.',
+  },
+]
+
+const ONBOARD_SEDAN = [
+  'Chilled mineral water bottles daily',
+  'Fast USB mobile charging ports',
+  'Fresh tissues & hand sanitiser',
+  'Clean white seat linen & pillows',
+  'First-aid & motion-relief kit',
+  'Complimentary umbrellas for sun/rain',
+  'Music & Bluetooth audio connectivity',
+  'Chauffeur luggage loading assistance',
+]
+
+const ONBOARD_MPV = [
+  'Chilled bottled water replenished daily',
+  'Mobile charging ports in rear rows',
+  'Wi-Fi hotspot available on request',
+  'Fresh cotton headrests & travel cushions',
+  'Sanitised tissues & wet wipes',
+  'First-aid kit & roadside safety gear',
+  'Umbrellas & reading lights',
+  'Dedicated roof-rack option on request',
+]
+
+const ONBOARD_GROUP = [
+  'Onboard chilled water cooler / ice box',
+  'Individual seat USB charging outlets',
+  'PA microphone system for tour leaders',
+  'Overhead cabin storage & luggage bay',
+  'Personal AC louvres & reading lamps',
+  'Sanitised curtains & cotton seat covers',
+  'First-aid kit & fire-safety equipment',
+  'Dedicated driver helper for luggage',
+]
 
 export const carRentals: CarRental[] = [
   {
@@ -12,12 +68,38 @@ export const carRentals: CarRental[] = [
     seatsCount: 4,
     ac: 'Full AC cabin',
     fuelType: 'Petrol / CNG / Diesel',
+    transmission: 'Manual / Automatic',
+    permit: 'All-India Tourist Permit',
+    idealTripLength: '1 – 8 days',
     driverIncluded: 'Dedicated English-speaking chauffeur',
     image: '/images/cars/comfort-sedan.jpg',
     imageAlt: 'Pearl-white comfort AC sedan parked outside a serene Jaipur heritage haveli',
+    gallery: [
+      {
+        src: '/images/cars/comfort-sedan.jpg',
+        alt: 'Pearl-white comfort AC sedan exterior at a Jaipur heritage haveli courtyard',
+        label: 'Exterior',
+      },
+      {
+        src: '/images/cars/sedan-interior.jpg',
+        alt: 'Spotless rear passenger cabin with cream seats, white headrest covers, and rear AC vents',
+        label: 'Cabin Interior',
+      },
+      {
+        src: '/images/intro-right-india.jpg',
+        alt: 'Scenic open highway travel across India for multi-day private tours',
+        label: 'Scenic Route',
+      },
+      {
+        src: '/images/cars/executive-sedan.jpg',
+        alt: 'Private sedan cruising along a calm tree-lined Rajasthan palace approach',
+        label: 'On the Road',
+      },
+    ],
     tagline: 'Nimble, economical and quietly comfortable for solo travellers and couples across India’s classic city circuits.',
     overview:
       'Ideal for effortless airport pickups, day sightseeing in Jaipur, Delhi or Agra, and smooth multi-day Golden Triangle drives for two. Maintained daily in our Jaipur garage with bottled water, Wi-Fi hotspot on request, and courteous local drivers.',
+    onBoardAmenities: ONBOARD_SEDAN,
     features: [
       'Air-conditioned cabin with clean white seat covers refreshed every trip',
       'Courteous, uniformed English-speaking chauffeur familiar with heritage lanes',
@@ -42,6 +124,7 @@ export const carRentals: CarRental[] = [
       'Airport & railway station private transfers',
       'Agra same-day sunrise Taj Mahal trip',
     ],
+    faqs: COMMON_FAQS,
     bestFor: 'Solo travellers, couples & city transfers',
     featured: true,
     order: 1,
@@ -57,12 +140,38 @@ export const carRentals: CarRental[] = [
     seatsCount: 4,
     ac: 'Automatic climate AC',
     fuelType: 'Petrol / Hybrid',
+    transmission: 'Automatic / Manual',
+    permit: 'All-India Tourist Permit',
+    idealTripLength: '1 – 10 days',
     driverIncluded: 'Senior English-speaking chauffeur',
     image: '/images/cars/executive-sedan.jpg',
     imageAlt: 'Sleek silver-blue executive sedan along a tree-lined Udaipur palace approach',
+    gallery: [
+      {
+        src: '/images/cars/executive-sedan.jpg',
+        alt: 'Silver-blue executive sedan exterior parked along a tree-lined Udaipur palace road',
+        label: 'Exterior',
+      },
+      {
+        src: '/images/cars/sedan-interior.jpg',
+        alt: 'Plush rear executive cabin with armrest, crisp cotton covers, and rear AC vents',
+        label: 'Cabin Interior',
+      },
+      {
+        src: '/images/intro-right-india.jpg',
+        alt: 'Scenic highway journey framed by open Indian mountain vistas',
+        label: 'Scenic Route',
+      },
+      {
+        src: '/images/cars/comfort-sedan.jpg',
+        alt: 'Heritage courtyard arrival setting outside a sandstone Rajasthan hotel',
+        label: 'Heritage Arrival',
+      },
+    ],
     tagline: 'Refined rear-seat legroom and whisper-smooth suspension for unhurried intercity highways and business travel.',
     overview:
       'A noticeable step up in cabin hush, ride poise, and boot volume — making long Rajasthan or Gujarat highway stretches feel calm and restorative for couples or executive guests.',
+    onBoardAmenities: ONBOARD_SEDAN,
     features: [
       'Generous rear legroom with foldable centre armrest and AC vents',
       'Refined suspension tuned for smooth highway cruising',
@@ -86,6 +195,7 @@ export const carRentals: CarRental[] = [
       'Kochi – Munnar scenic estate transfer',
       'Mumbai – Lonavala / Pune executive travel',
     ],
+    faqs: COMMON_FAQS,
     bestFor: 'Business travellers & couples seeking added hush',
     order: 2,
   },
@@ -100,12 +210,38 @@ export const carRentals: CarRental[] = [
     seatsCount: 7,
     ac: 'Dual-zone rear AC',
     fuelType: 'Diesel',
+    transmission: 'Manual / Automatic',
+    permit: 'All-India Tourist Permit',
+    idealTripLength: '3 – 21 days',
     driverIncluded: 'Experienced hill & desert chauffeur',
     image: '/images/cars/innova-crysta.jpg',
     imageAlt: 'Pearl-white Toyota Innova Crysta touring MPV outside a Rajasthan heritage palace',
+    gallery: [
+      {
+        src: '/images/cars/innova-crysta.jpg',
+        alt: 'Pearl-white Toyota Innova Crysta parked outside a sandstone Rajasthan palace hotel',
+        label: 'Exterior',
+      },
+      {
+        src: '/images/cars/suv-interior.jpg',
+        alt: 'Second-row captain lounge armchairs with armrests, generous legroom, and overhead AC vents',
+        label: 'Captain Cabin',
+      },
+      {
+        src: '/images/page-hero-bg.jpg',
+        alt: 'Twilight Rajasthan heritage palace lakeside arrival along the touring route',
+        label: 'Palace Arrival',
+      },
+      {
+        src: '/images/cars/innova-hycross.jpg',
+        alt: 'Evening palace courtyard arrival perspective at twilight blue hour',
+        label: 'Dusk Arrival',
+      },
+    ],
     tagline: 'India’s gold-standard private touring vehicle — beloved across Rajasthan, Kerala, wildlife parks and Himalayan roads.',
     overview:
       'Asked for by name more than any other car in our fleet. Captain-seat comfort, commanding visibility, reliable diesel power on mountain ghats, and generous luggage capacity make multi-week private tours effortless.',
+    onBoardAmenities: ONBOARD_MPV,
     features: [
       'Plush second-row captain seats (on 6-seater layout) or wide bench',
       'Dual-zone climate control reaching every passenger row',
@@ -129,6 +265,7 @@ export const carRentals: CarRental[] = [
       'Kerala backwaters, Munnar & Tamil Nadu temple routes',
       'Shimla, Rishikesh & Himalayan foothill tours',
     ],
+    faqs: COMMON_FAQS,
     bestFor: 'Families, photographers & 7–20 day private tours',
     featured: true,
     order: 3,
@@ -144,12 +281,38 @@ export const carRentals: CarRental[] = [
     seatsCount: 7,
     ac: 'Tri-zone climate AC',
     fuelType: 'Strong Hybrid',
+    transmission: 'Automatic e-CVT',
+    permit: 'All-India Tourist Permit',
+    idealTripLength: '3 – 21 days',
     driverIncluded: 'Senior luxury chauffeur',
     image: '/images/cars/innova-hycross.jpg',
     imageAlt: 'Deep navy metallic Innova Hycross luxury hybrid MPV at dusk outside a glowing heritage palace',
+    gallery: [
+      {
+        src: '/images/cars/innova-hycross.jpg',
+        alt: 'Deep navy metallic Innova Hycross hybrid parked outside a lit Rajasthan heritage palace',
+        label: 'Exterior',
+      },
+      {
+        src: '/images/cars/suv-interior.jpg',
+        alt: 'Plush leather second-row captain lounge seating with overhead AC and soft daylight',
+        label: 'Lounge Cabin',
+      },
+      {
+        src: '/images/page-hero-bg.jpg',
+        alt: 'Lakeside Rajasthan heritage palace arrival at twilight blue hour',
+        label: 'Palace Arrival',
+      },
+      {
+        src: '/images/cars/innova-crysta.jpg',
+        alt: 'Daytime palace hotel porch setup for private family departures',
+        label: 'Daylight View',
+      },
+    ],
     tagline: 'Ultra-quiet hybrid luxury with Ottoman-style captain seating for long journeys with zero road fatigue.',
     overview:
       'Our newest touring flagship combines whisper-quiet hybrid efficiency with executive lounge seating, expansive sunroof light, and effortless highway refinement for discerning guests.',
+    onBoardAmenities: ONBOARD_MPV,
     features: [
       'Whisper-quiet petrol-hybrid powertrain ideal for slow sightseeing',
       'Reclining second-row captain lounge seats with calf support (ZX trim)',
@@ -173,6 +336,7 @@ export const carRentals: CarRental[] = [
       'Private wedding VIP guest transfers in Rajasthan',
       'South India heritage & wellness retreats',
     ],
+    faqs: COMMON_FAQS,
     bestFor: 'Luxury couples, senior guests & VIP palace stays',
     featured: true,
     order: 4,
@@ -188,12 +352,38 @@ export const carRentals: CarRental[] = [
     seatsCount: 7,
     ac: 'Automatic dual-zone AC',
     fuelType: 'Diesel',
+    transmission: 'Automatic / 4x4',
+    permit: 'All-India Tourist Permit',
+    idealTripLength: '2 – 18 days',
     driverIncluded: 'Veteran desert & mountain chauffeur',
     image: '/images/cars/luxury-suv.jpg',
     imageAlt: 'Sleek black luxury SUV parked along a dramatic Rajasthani fort road',
+    gallery: [
+      {
+        src: '/images/cars/luxury-suv.jpg',
+        alt: 'Obsidian-black full-size luxury SUV on a scenic Rajasthan ridge road at twilight',
+        label: 'Exterior',
+      },
+      {
+        src: '/images/cars/suv-interior.jpg',
+        alt: 'Spacious leather rear passenger cabin with captain comfort and wide windows',
+        label: 'Cabin Interior',
+      },
+      {
+        src: '/images/thar-desert-jaisalmer.jpg',
+        alt: 'Open Thar Desert dunes reached easily on Rajasthan SUV expeditions',
+        label: 'Desert Route',
+      },
+      {
+        src: '/images/cars/innova-hycross.jpg',
+        alt: 'Evening palace courtyard arrival aesthetic for luxury SUV guests',
+        label: 'Evening Arrival',
+      },
+    ],
     tagline: 'Commanding road presence, leather cabin poise and confident traction for desert dunes, forests and mountain passes.',
     overview:
       'Built for travellers who love elevated views across open Thar Desert horizons, winding Aravalli passes, and rugged national park approaches without compromising interior refinement.',
+    onBoardAmenities: ONBOARD_MPV,
     features: [
       'Elevated leather interior with dual-zone automatic climate control',
       'Confident ground clearance for desert outskirts and hill routes',
@@ -217,6 +407,7 @@ export const carRentals: CarRental[] = [
       'Leh – Ladakh & Himachal mountain circuits',
       'Ranthambore – Bandhavgarh – Kanha lodge transfers',
     ],
+    faqs: COMMON_FAQS,
     bestFor: 'Adventure luxury, couples & rugged scenic routes',
     featured: true,
     order: 5,
@@ -232,12 +423,38 @@ export const carRentals: CarRental[] = [
     seatsCount: 12,
     ac: 'Overhead ducted AC',
     fuelType: 'Diesel',
+    transmission: 'Manual Highway Gear',
+    permit: 'All-India Tourist Permit',
+    idealTripLength: '3 – 20 days',
     driverIncluded: 'Chauffeur + dedicated helper',
     image: '/images/cars/tempo-traveller-12.jpg',
     imageAlt: 'Spotless white 12-seater luxury Maharaja Tempo Traveller van parked at a heritage palace courtyard',
+    gallery: [
+      {
+        src: '/images/cars/tempo-traveller-12.jpg',
+        alt: 'Spotless pearl-white 12-seater Maharaja touring van at a Jaipur palace courtyard',
+        label: 'Exterior',
+      },
+      {
+        src: '/images/cars/van-interior.jpg',
+        alt: 'Individual 1x1 reclining Maharaja leather captain seats with wide carpeted aisle',
+        label: 'Maharaja Cabin',
+      },
+      {
+        src: '/images/intro-left-india.jpg',
+        alt: 'Historic Jaipur sandstone gateway arrival ideal for small-group touring vans',
+        label: 'Heritage Stop',
+      },
+      {
+        src: '/images/cars/tempo-traveller-17.jpg',
+        alt: 'High-roof white executive touring van exterior parked cleanly at morning light',
+        label: 'Side Profile',
+      },
+    ],
     tagline: 'Plush 1×1 reclining Maharaja captain seats so extended families and friend groups stay together comfortably.',
     overview:
       'Forget cramped minibuses — our customised Maharaja 12-seater gives every passenger an individual reclining armchair, tall standing aisle, panoramic tinted windows, and a dedicated luggage boot.',
+    onBoardAmenities: ONBOARD_GROUP,
     features: [
       'Individual 1×1 pushback Maharaja recliner seats with armrests',
       'High-ceiling cabin with walk-through aisle and ice-box cooler',
@@ -261,6 +478,7 @@ export const carRentals: CarRental[] = [
       'Gujarat textile & Rann Utsav artisan circles',
       'Destination wedding family shuttle duties',
     ],
+    faqs: COMMON_FAQS,
     bestFor: 'Extended families & friend groups (6–11 guests)',
     featured: true,
     order: 6,
@@ -276,12 +494,38 @@ export const carRentals: CarRental[] = [
     seatsCount: 17,
     ac: 'Heavy-duty roof AC',
     fuelType: 'Diesel',
+    transmission: 'Manual Highway Gear',
+    permit: 'All-India Tourist Permit',
+    idealTripLength: '2 – 20 days',
     driverIncluded: 'Chauffeur + dedicated attendant',
     image: '/images/cars/tempo-traveller-17.jpg',
     imageAlt: 'Modern white 17-seater executive touring van outside a sunlit Indian courtyard',
+    gallery: [
+      {
+        src: '/images/cars/tempo-traveller-17.jpg',
+        alt: 'Clean white 17-seater executive touring van exterior on a paved courtyard driveway',
+        label: 'Exterior',
+      },
+      {
+        src: '/images/cars/van-interior.jpg',
+        alt: 'High-roof reclining touring van cabin with wide aisle and panoramic tinted windows',
+        label: 'Cabin Interior',
+      },
+      {
+        src: '/images/intro-left-india.jpg',
+        alt: 'Historic Rajasthan archway arrival on a group heritage tour',
+        label: 'Heritage Stop',
+      },
+      {
+        src: '/images/cars/tempo-traveller-12.jpg',
+        alt: 'Group touring van parked inside a serene Rajasthan sandstone palace courtyard',
+        label: 'Courtyard View',
+      },
+    ],
     tagline: 'Generous 2×1 seating and heavy-duty cooling crafted for delegations, retreat groups and large family tours.',
     overview:
       'A practical, polished way to move 12 to 16 travellers across cities together — complete with wide viewing windows, PA microphone for tour leaders, and reliable highway comfort.',
+    onBoardAmenities: ONBOARD_GROUP,
     features: [
       'Ergonomic 2×1 high-back reclining seats with headrests',
       'Heavy-duty roof-mounted AC built for warm Indian plains',
@@ -305,6 +549,7 @@ export const carRentals: CarRental[] = [
       'South India temple circuits for larger families',
       'Multi-day wedding guest logistics',
     ],
+    faqs: COMMON_FAQS,
     bestFor: 'Retreats, delegations & large families (12–16 guests)',
     order: 7,
   },
@@ -319,12 +564,38 @@ export const carRentals: CarRental[] = [
     seatsCount: 35,
     ac: 'Central climate AC',
     fuelType: 'Diesel',
+    transmission: 'Air-Suspension Coach',
+    permit: 'National Tourist Permit',
+    idealTripLength: '1 – 21 days',
     driverIncluded: 'Two-crew team (captain + helper)',
     image: '/images/cars/luxury-coach.jpg',
     imageAlt: 'Sleek white and deep navy luxury AC touring coach parked outside an Indian palace hotel',
+    gallery: [
+      {
+        src: '/images/cars/luxury-coach.jpg',
+        alt: 'White and deep navy luxury AC touring coach parked outside a glowing Rajasthan palace',
+        label: 'Exterior',
+      },
+      {
+        src: '/images/cars/coach-interior.jpg',
+        alt: 'Wide luxury touring coach cabin with navy and cream reclining 2x2 seats and carpeted aisle',
+        label: 'Coach Cabin',
+      },
+      {
+        src: '/images/page-hero-bg.jpg',
+        alt: 'Grand Rajasthan palace resort arrival for weddings and group delegations',
+        label: 'Grand Arrival',
+      },
+      {
+        src: '/images/cars/tempo-traveller-12.jpg',
+        alt: 'Companion support vehicle ready for multi-vehicle wedding and corporate convoys',
+        label: 'Fleet Support',
+      },
+    ],
     tagline: 'Air-suspension highway poise, massive under-floor luggage bays and quiet panoramic comfort for grand gatherings.',
     overview:
       'Trusted for destination weddings in Jaipur and Udaipur, international tour delegations, and corporate incentive circuits — delivering smooth air-suspension comfort over long cross-state routes.',
+    onBoardAmenities: ONBOARD_GROUP,
     features: [
       'Full air-suspension chassis for whisper-smooth highway rides',
       'Wide 2×2 pushback leatherette seats with footrests & tray tables',
@@ -348,6 +619,7 @@ export const carRentals: CarRental[] = [
       'Full Golden Triangle coach itineraries',
       'Corporate conferences & multi-bus fleets',
     ],
+    faqs: COMMON_FAQS,
     bestFor: 'Weddings, MICE events & international groups (20–40 guests)',
     featured: true,
     order: 8,
